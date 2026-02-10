@@ -17,12 +17,21 @@ export const Footer = () => {
                             <ul className="space-y-4">
                                 {column.links.map((link, lIndex) => (
                                     <li key={lIndex}>
-                                        <Link
-                                            href={link.href}
-                                            className="text-gray-400 hover:text-white transition-colors text-sm"
-                                        >
-                                            {link.label}
-                                        </Link>
+                                        {(() => {
+                                            const isLegal = link.href === '/privacy-policy' || link.href === '/terms-of-service';
+                                            return isLegal ? (
+                                                <Link
+                                                    href={link.href}
+                                                    className="text-gray-400 hover:text-white transition-colors text-sm"
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            ) : (
+                                                <span className="text-gray-400 text-sm cursor-default">
+                                                    {link.label}
+                                                </span>
+                                            );
+                                        })()}
                                     </li>
                                 ))}
                             </ul>
